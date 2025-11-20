@@ -43,5 +43,35 @@
         "total": 610,
         "payment": "cash",
         "timestamp": "2025-11-16 05:22:02"
+    },
+    {
+        "order": [],
+        "total": 0,
+        "payment": "cash",
+        "timestamp": "2025-11-20 12:07:44"
+    },
+    {
+        "order": [],
+        "total": 0,
+        "payment": "cash",
+        "timestamp": "2025-11-20 12:14:00"
+    },
+    {
+        "order": [],
+        "total": 0,
+        "payment": "cash",
+        "timestamp": "2025-11-20 12:15:42"
+    },
+    {
+        "order": [],
+        "total": 0,
+        "payment": "cash",
+        "timestamp": "2025-11-20 12:15:49"
+    },
+    {
+        "order": [],
+        "total": 0,
+        "payment": "cash",
+        "timestamp": "2025-11-20 12:15:56"
     }
 ]

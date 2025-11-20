@@ -33,12 +33,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['checkout'])) {
     file_put_contents('orders.json', json_encode($existingOrders, JSON_PRETTY_PRINT));
 
     // Clear session
-    // unset($_SESSION['order']);
+    unset($_SESSION['order']);
 
     // Redirect to orders page
     header("Location: receipt.php");
     exit();
 }
+
 // Handle AJAX addItem requests
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['addItem'])) {
     $name = $_POST['name'];
@@ -97,92 +98,138 @@ if (!empty($order)) {
 </head>
 <body>
 
-
   <div class="logo">
     <h1>Upâyâ</h1>
     <p>Café</p>
-    
   </div>
 
-    <div class="pos-container">
+  <div class="pos-container">
     <!-- Sidebar -->
     <div class="sidebar">
-  <!-- Home Button -->
-    <a href="admin.php" class="icon active">🏠</a>
-    <a href="orderhistory.php" class="icon active">📝</a>
-    <a href="inventory.php" class="icon active">📦</a>
-    <a href="salesreport.php" class="icon active">📊</a>
-    <a href="settings.php" class="icon active">⚙️</a>
-    <a href="logout.php" class="icon active">⬅️</a>
+      <a href="admin.php" class="icon active">🏠</a>
+      <a href="orderhistory.php" class="icon active">📝</a>
+      <a href="inventory.php" class="icon active">📦</a>
+      <a href="salesreport.php" class="icon active">📊</a>
+      <a href="settings.php" class="icon active">⚙️</a>
+      <a href="logout.php" class="icon active">⬅️</a>
     </div>
+
     <!-- Main Menu Section -->
     <div class="menu-section">
-    <div class="search-bar">
-      <input type="text" placeholder="SEARCH FOR PRODUCT" id="search-box" />
-    </div>
+      <div class="search-bar">
+        <input type="text" placeholder="SEARCH FOR PRODUCT" id="search-box" />
+      </div>
 
-    <div class="category-tabs">
-        <button><a href="admin.php">COFFEE</a></button>
-        <button><a href="admin1.php">PREMIUM MATCHA SERIES</a></button>
-        <button><a href="admin2.php"><h3>NON-COFFEE DRINKS</h3></a></button>
-        <button><a href="admin3.php">FRAPPE</a></button>
-        <button><a href="admin4.php">FRUIT SODA</a></button>
-        <button><a href="admin5.php">PREMIUM TEA SERIES</a></button>
-        <button><a href="admin6.php">COOKIES & MUFFINS</a></button>
-        <button><a href="admin7.php">WAFFLES</a></button>
-        <button><a href="admin8.php">FLAVORED FRIES</a></button>
-        <button><a href="admin9.php">PASTA</a></button>
-        <button><a href="admin10.php">ADD-ONS</a></button>
-    </div>
+      <div class="category-tabs">
+        <button class="tab-link" data-page="admin.php">COFFEE</button>
+        <button class="tab-link" data-page="admin1.php">PREMIUM MATCHA SERIES</button>
+        <button class="tab-link active" data-page="admin2.php"><h3>NON-COFFEE DRINKS</h3></button>
+        <button class="tab-link" data-page="admin3.php">FRAPPE</button>
+        <button class="tab-link" data-page="admin4.php">FRUIT SODA</button>
+        <button class="tab-link" data-page="admin5.php">PREMIUM TEA SERIES</button>
+        <button class="tab-link" data-page="admin6.php">ADD-ONS</button>
+        <button class="tab-link" data-page="admin7.php">COOKIES & MUFFINS</button>
+        <button class="tab-link" data-page="admin8.php">WAFFLES</button>
+        <button class="tab-link" data-page="admin9.php">FLAVORED FRIES</button>
+        <button class="tab-link" data-page="admin10.php">PASTA</button>
+      </div>
 
-    
-
-    <div class="product-grid" id="product-grid">
-      <h3>NON-COFFEE DRINKS</h3>
-      <div class="items">
-        <div class="item" data-name="Blueberry Latte" data-price="125">Blueberry Latte - 125</div>
-        <div class="item" data-name="Strawberry Latte" data-price="125">Strawberry Latte - 125</div>
-        <div class="item" data-name="Chocolate Lava Latte" data-price="135">Chocolate Lava Latte - 135</div>
-        <div class="item" data-name="Black Forest Latte" data-price="150">Black Forest Latte - 150</div>
-        <div class="item" data-name="Peach Latte" data-price="135">Peach Latte - 135</div>
-        <div class="item" data-name="Mango Latte" data-price="135">Mango Latte - 135</div>
-        <div class="item" data-name="Peach Mango Latte" data-price="125">Peach Mango Latte - 125</div>
-        <div class="item" data-name="Passion Fruit Latte" data-price="130">Passion Fruit Latte - 130</div>
+      <div class="product-grid" id="product-grid">
+        <h3>NON-COFFEE DRINKS</h3>
+        <div class="items">
+          <div class="item" data-name="Blueberry Latte" data-price="125">Blueberry Latte - 125</div>
+          <div class="item" data-name="Strawberry Latte" data-price="125">Strawberry Latte - 125</div>
+          <div class="item" data-name="Chocolate Lava Latte" data-price="135">Chocolate Lava Latte - 135</div>
+          <div class="item" data-name="Black Forest Latte" data-price="150">Black Forest Latte - 150</div>
+          <div class="item" data-name="Peach Latte" data-price="135">Peach Latte - 135</div>
+          <div class="item" data-name="Mango Latte" data-price="135">Mango Latte - 135</div>
+          <div class="item" data-name="Peach Mango Latte" data-price="125">Peach Mango Latte - 125</div>
+          <div class="item" data-name="Passion Fruit Latte" data-price="130">Passion Fruit Latte - 130</div>
+        </div>
       </div>
     </div>
-  </div>
 
     <!-- Order Summary -->
     <div class="order-summary">
-      
       <h3>Order Summary</h3>
       <div class="summary-box" id="order-summary-box"><?= $orderItemsHtml ?></div>
 
-       <div class="checkout-row">
-      <button class="clear">Clear</button>
-      <button class="void">Void</button>
-      <a href="checkout.php" class="checkout" style="display:inline-block;text-decoration:none;">
-  <button type="button" class="checkout">CHECKOUT ORDER</button>
-</a>
+      <div class="checkout-row">
+        <button class="clear">Clear</button>
+        <button class="void">Void</button>
+        <a href="checkout.php" class="checkout" style="display:inline-block;text-decoration:none;">
+          <button type="button" class="checkout">CHECKOUT ORDER</button>
+        </a>
+      </div>
+    </div>
 
-    </div>  
-  </div>
-
-<script src="pos.js"></script>
-<!-- VOID PASSWORD POPUP -->
-<div id="voidModal" class="modal">
-  <div class="modal-content">
-      <h3>Admin Authorization Required</h3>
-      <p>Enter admin password to continue:</p>
-
-      <input type="password" id="voidPassword" placeholder="Enter password">
-
-      <div class="modal-buttons">
+    <!-- VOID PASSWORD POPUP -->
+    <div id="voidModal" class="modal">
+      <div class="modal-content">
+        <h3>Admin Authorization Required</h3>
+        <p>Enter admin password to continue:</p>
+        <input type="password" id="voidPassword" placeholder="Enter password">
+        <div class="modal-buttons">
           <button id="cancelVoid">Cancel</button>
           <button id="confirmVoid">Confirm</button>
+        </div>
       </div>
+    </div>
   </div>
-</div>
+
+  <script src="pos.js"></script>
+
+  <script>
+    document.querySelector('.clear').addEventListener('click', function(e) {
+      e.preventDefault();
+      if (confirm('Are you sure you want to clear the entire order? This action cannot be undone.')) {
+        // Send AJAX to clear the order using FormData for better compatibility
+        const formData = new FormData();
+        formData.append('clearOrder', '1');
+
+        fetch(window.location.href, {
+          method: 'POST',
+          body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+          // Update the order summary box to show no items
+          document.getElementById('order-summary-box').innerHTML = '<p>No items added yet.</p>';
+        })
+        .catch(error => {
+          console.error('Error clearing order:', error);
+          alert('Failed to clear the order. Please try again.');
+        });
+      }
+    });
+
+    // Tab switching without page reload
+    document.querySelectorAll('.tab-link').forEach(button => {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        const page = this.getAttribute('data-page');
+
+        // Remove active class from all tabs
+        document.querySelectorAll('.tab-link').forEach(btn => btn.classList.remove('active'));
+        // Add active class to clicked tab
+        this.classList.add('active');
+
+        // Load product grid content via AJAX
+        fetch(page + '?ajax=1')
+          .then(response => response.text())
+          .then(html => {
+            // Extract the product-grid content from the response
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            const newGrid = doc.getElementById('product-grid');
+            if (newGrid) {
+              document.getElementById('product-grid').innerHTML = newGrid.innerHTML;
+            }
+          })
+          .catch(error => console.error('Error loading tab:', error));
+      });
+    });
+  </script>
 
 </body>
 </html>

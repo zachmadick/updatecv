@@ -122,20 +122,18 @@ if (!empty($order)) {
     </div>
 
     <div class="category-tabs">
-        <button><a href="admin.php">COFFEE</a></button>
-        <button><a href="admin1.php"><h3>PREMIUM MATCHA SERIES</h3></a></button>
-        <button><a href="admin2.php">NON-COFFEE DRINKS</a></button>
-        <button><a href="admin3.php">FRAPPE</a></button>
-        <button><a href="admin4.php">FRUIT SODA</a></button>
-        <button><a href="admin5.php">PREMIUM TEA SERIES</a></button>
-        <button><a href="admin6.php">COOKIES & MUFFINS</a></button>
-        <button><a href="admin7.php">WAFFLES</a></button>
-        <button><a href="admin8.php">FLAVORED FRIES</a></button>
-        <button><a href="admin9.php">PASTA</a></button>
-        <button><a href="admin10.php">ADD-ONS</a></button>
-      </div>
-
-    
+      <button class="tab-link" data-page="admin.php">COFFEE</button>
+      <button class="tab-link active" data-page="admin1.php"><h3>PREMIUM MATCHA SERIES</h3></button>
+      <button class="tab-link" data-page="admin2.php">NON-COFFEE DRINKS</button>
+      <button class="tab-link" data-page="admin3.php">FRAPPE</button>
+      <button class="tab-link" data-page="admin4.php">FRUIT SODA</button>
+      <button class="tab-link" data-page="admin5.php">PREMIUM TEA SERIES</button>
+      <button class="tab-link" data-page="admin6.php">ADD-ONS</button>
+      <button class="tab-link" data-page="admin7.php">COOKIES & MUFFINS</button>
+      <button class="tab-link" data-page="admin8.php">WAFFLES</button>
+      <button class="tab-link" data-page="admin9.php">FLAVORED FRIES</button>
+      <button class="tab-link" data-page="admin10.php">PASTA</button>
+    </div>
 
     <div class="product-grid" id="product-grid">
       <h3>PREMIUM MATCHA SERIES</h3>
@@ -190,6 +188,58 @@ if (!empty($order)) {
       </div>
   </div>
 </div>
+
+<script>
+document.querySelector('.clear').addEventListener('click', function(e) {
+    e.preventDefault();
+    if (confirm('Are you sure you want to clear the entire order? This action cannot be undone.')) {
+        // Send AJAX to clear the order using FormData for better compatibility
+        const formData = new FormData();
+        formData.append('clearOrder', '1');
+        
+        fetch(window.location.href, {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Update the order summary box to show no items
+            document.getElementById('order-summary-box').innerHTML = '<p>No items added yet.</p>';
+        })
+        .catch(error => {
+            console.error('Error clearing order:', error);
+            alert('Failed to clear the order. Please try again.');
+        });
+    }
+});
+
+// Tab switching without page reload
+document.querySelectorAll('.tab-link').forEach(button => {
+    button.addEventListener('click', function(e) {
+        e.preventDefault();
+        const page = this.getAttribute('data-page');
+        
+        // Remove active class from all tabs
+        document.querySelectorAll('.tab-link').forEach(btn => btn.classList.remove('active'));
+        // Add active class to clicked tab
+        this.classList.add('active');
+        
+        // Load product grid content via AJAX
+        fetch(page + '?ajax=1')
+            .then(response => response.text())
+            .then(html => {
+                // Extract the product-grid content from the response
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const newGrid = doc.getElementById('product-grid');
+                if (newGrid) {
+                    document.getElementById('product-grid').innerHTML = newGrid.innerHTML;
+                }
+            })
+            .catch(error => console.error('Error loading tab:', error));
+    });
+});
+</script>
 
 </body>
 </html>
